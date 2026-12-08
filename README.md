@@ -9,24 +9,28 @@ build step; `npx wrangler deploy` uploads `public/` to the Worker.
 
 Worker: `zentrepreneurship` (Cloudflare account `Toby@zentrepreneur.life's Account`).
 
-## Two things that will break the site if you change them
+## The one thing that will break the site
 
 **The Worker name in `wrangler.jsonc` must stay `zentrepreneurship`.** It is the
 name of the Worker that actually serves the domain. Rename it and the next
 deploy creates a second, empty Worker and leaves the live one untouched, so the
 site silently stops updating while every deploy reports success.
 
-**`public/_redirects` is what forwards www to the bare domain.** Cloudflare
-consumes that file rather than serving it, so you cannot see it by loading the
-site. Delete it and www starts serving a duplicate copy of the site at a second
-address, which search engines treat as duplicate content.
+## The www redirect is not in this repo
+
+`www.zentrepreneur.life` forwards to the bare domain through a Cloudflare
+Redirect Rule on the zone ("Redirect from WWW to root"), which runs before the
+request ever reaches the Worker. Nothing in `public/` controls it.
+
+Do not add a `_redirects` file for this. Cloudflare's Workers static assets
+reject absolute URLs in that file, so the build fails outright with
+`Only relative URLs are allowed [code: 100324]`.
 
 ## What is in public/
 
 | File | What it does |
 |---|---|
 | `index.html` | The whole site, one page |
-| `_redirects` | www forwards to the bare domain |
 | `robots.txt` | Points crawlers at the sitemap |
 | `sitemap.xml` | The one URL |
 | `llms.txt` | Plain-text summary for AI crawlers |
