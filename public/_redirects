@@ -1,0 +1,5 @@
+# www forwards to the bare domain, which is the canonical address.
+# This reproduces the redirect the live site already serves; without it,
+# connecting this repo to Cloudflare would silently drop it and www would
+# start serving a duplicate copy of the site.
+https://www.zentrepreneur.life/* https://zentrepreneur.life/:splat 301

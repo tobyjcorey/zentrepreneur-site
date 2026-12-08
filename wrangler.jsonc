@@ -1,5 +1,7 @@
 {
-  "name": "zentrepreneur-site",
+  // Must match the Worker's name in Cloudflare exactly, or a deploy
+  // creates a second Worker instead of updating the live one.
+  "name": "zentrepreneurship",
   "compatibility_date": "2026-12-08",
   "assets": { "directory": "./public" },
   "previews": {}
